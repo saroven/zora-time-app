@@ -1,39 +1,71 @@
-# Forge Hello World
+# Zora Time ⏱
 
-This project contains a Forge app written in Javascript that displays `Hello World!` in a Jira issue panel. 
+A time-tracking app for Jira Cloud, built on Atlassian Forge. Track time directly from any Jira issue — no extra tools needed.
 
-See [developer.atlassian.com/platform/forge/](https://developer.atlassian.com/platform/forge) for documentation and tutorials explaining Forge.
+## Features
+
+- **Start / Stop timer** — One-click timer with a description and optional category
+- **Manual time logging** — Log time with custom duration via a modal
+- **Native Jira work logs** — Time entries are posted to Jira's native Work Log
+- **Category tagging** — Organize entries by Development, Meeting, Code Review, and more
+- **Edit & delete entries** — Update descriptions, categories, or durations; remove unwanted entries
+- **Total rollup** — See total tracked time for the issue at a glance
+- **Export** — Copy a plain-text summary to your clipboard
+- **Issue glance** — Quick start/stop and timer status from the issue sidebar
+- **Persistent per-issue storage** — All data saved via Jira Issue Properties
 
 ## Requirements
 
-See [Set up Forge](https://developer.atlassian.com/platform/forge/set-up-forge/) for instructions to get set up.
+- [Node.js](https://nodejs.org) (v20+ recommended)
+- [Forge CLI](https://developer.atlass.com/platform/forge/set-up-forge/)
 
 ## Quick start
 
-- Modify your app frontend by editing the `src/frontend/index.jsx` file.
-
-- Modify your app backend by editing the `src/resolvers/index.js` file to define resolver functions. See [Forge resolvers](https://developer.atlassian.com/platform/forge/runtime-reference/custom-ui-resolver/) for documentation on resolver functions.
-
-- Build and deploy your app by running:
 ```
-forge deploy
-```
+# Install dependencies
+npm install
 
-- Install your app in an Atlassian site by running:
-```
-forge install
+# Deploy to your environment
+forge deploy -e development
+
+# Install on a Jira site
+forge install -e development --site <your-site>.atlassian.net --product jira
 ```
 
-- Develop your app by running `forge tunnel` to proxy invocations locally:
+Open any issue in Jira — you'll see **Zora Time** in the issue panel and sidebar glance.
+
+## Project structure
+
 ```
-forge tunnel
+├── manifest.yml                 # App configuration & permissions
+├── package.json
+├── src/
+│   ├── frontend/
+│   │   ├── index.jsx            # Main issue panel component
+│   │   ├── glance.jsx           # Issue glance module
+│   │   ├── utils.js             # Shared helpers (formatting, export)
+│   │   └── components/
+│   │       ├── TimeEntryList.jsx    # Entries table
+│   │       ├── ManualTimeModal.jsx  # Manual time log modal
+│   │       └── EditEntryModal.jsx   # Edit entry modal
 ```
 
-### Notes
-- Use the `forge deploy` command when you want to persist code changes.
-- Use the `forge install` command when you want to install the app on a new site.
-- Once the app is installed on a site, the site picks up the new app changes you deploy without needing to rerun the install command.
+## Permissions (scopes)
 
-## Support
+- `read:jira-work` — Read issue data
+- `write:jira-work` — Create work logs
+- `read:issue.property:jira` — Read stored time entries
+- `write:issue.property:jira` — Save time entries
 
-See [Get help](https://developer.atlassian.com/platform/forge/get-help/) for how to get help and provide feedback.
+## Deploying
+
+```
+forge deploy -e development   # For testing
+forge deploy -e production     # For live use
+```
+
+## Built with
+
+- [Atlassian Forge](https://developer.atlassian.com/platform/forge/)
+- [Forge UI Kit](https://developer.atlassian.com/platform/forge/ui-kit/)
+- [Forge Bridge](https://developer.atlassian.com/platform/forge/apis-reference/bridge/)
