@@ -1,0 +1,30 @@
+modules:
+  jira:issuePanel:
+    - key: zora-time-issue-panel
+      resource: main
+      render: native
+      title: Zora Time
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:issueGlance:
+    - key: zora-time-glance
+      resource: glance
+      render: native
+      label: Zora Time
+      title: Zora Time
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: glance
+    path: src/frontend/glance.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:issue.property:jira
+    - write:issue.property:jira
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5595af91-a8a0-43ea-b442-526c4aaaf43d
